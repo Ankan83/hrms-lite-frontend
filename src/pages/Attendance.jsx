@@ -14,7 +14,7 @@ const Attendance = () => {
 
   const fetchEmployees = async () => {
     try {
-      const res = await API.get("/employees");
+      const res = await API.get("/api/employees");
       setEmployees(res.data.data);
     } catch {
       setError("Failed to load employees");
@@ -29,7 +29,7 @@ const Attendance = () => {
 
     try {
       setLoading(true);
-      const res = await API.get(`/attendance/${id}`);
+      const res = await API.get(`/api/attendance/${id}`);
       setRecords(res.data.data);
     } catch {
       setError("Failed to load attendance records");
@@ -51,7 +51,7 @@ const Attendance = () => {
     }
 
     try {
-      await API.post("/attendance", {
+      await API.post("/api/attendance", {
         employeeId: selectedEmployee,
         date,
         status,
@@ -70,7 +70,6 @@ const Attendance = () => {
     } catch (err) {
       setError(err.response?.data?.message || "Error marking attendance");
       setSuccess("");
-
       fetchAttendance(selectedEmployee);
     }
   };
@@ -115,7 +114,6 @@ const Attendance = () => {
       </form>
 
       {loading && <Loader />}
-
       {error && <p className="error-text">{error}</p>}
       {success && <p className="success-text">{success}</p>}
 
