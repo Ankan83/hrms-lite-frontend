@@ -64,3 +64,10 @@ npm run dev
 The application will run at:
 
 http://localhost:5173
+
+🌍 Live Deployment
+
+Frontend deployed on Vercel
+
+🔗 Live Application URL:
+https://hrms-lite-frontend-rouge.vercel.app
