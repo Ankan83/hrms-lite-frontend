@@ -15,13 +15,10 @@ const Employees = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // ==============================
-  // Fetch Employees
-  // ==============================
   const fetchEmployees = async () => {
     try {
       setLoading(true);
-      const res = await API.get("/employees");
+      const res = await API.get("/api/employees");
       setEmployees(res.data.data);
       setError("");
     } catch {
@@ -35,18 +32,12 @@ const Employees = () => {
     fetchEmployees();
   }, []);
 
-  // ==============================
-  // Handle Input Change
-  // ==============================
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setError("");
     setSuccess("");
   };
 
-  // ==============================
-  // Handle Submit
-  // ==============================
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -58,12 +49,11 @@ const Employees = () => {
     try {
       setLoading(true);
 
-      await API.post("/employees", form);
+      await API.post("/api/employees", form);
 
       setSuccess("Employee added successfully");
       setError("");
 
-      // Reset form
       setForm({
         employeeId: "",
         fullName: "",
@@ -84,9 +74,6 @@ const Employees = () => {
     }
   };
 
-  // ==============================
-  // Handle Delete
-  // ==============================
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this employee?",
@@ -96,9 +83,12 @@ const Employees = () => {
 
     try {
       setLoading(true);
-      await API.delete(`/employees/${id}`);
+
+      await API.delete(`/api/employees/${id}`);
+
       setSuccess("Employee deleted successfully");
       setError("");
+
       fetchEmployees();
 
       setTimeout(() => {
@@ -116,9 +106,6 @@ const Employees = () => {
     <div>
       <h2 className="page-title">Employees</h2>
 
-      {/* ============================== */}
-      {/* Employee Form */}
-      {/* ============================== */}
       <form onSubmit={handleSubmit} className="form-grid">
         <input
           name="employeeId"
@@ -158,18 +145,12 @@ const Employees = () => {
         </button>
       </form>
 
-      {/* ============================== */}
-      {/* UI States */}
-      {/* ============================== */}
       {loading && <Loader />}
       {error && <p className="error-text">{error}</p>}
       {success && <p className="success-text">{success}</p>}
 
       {!loading && employees.length === 0 && <p>No employees found.</p>}
 
-      {/* ============================== */}
-      {/* Employee Cards */}
-      {/* ============================== */}
       <div className="card-grid">
         {employees.map((emp) => (
           <div key={emp._id} className="card">

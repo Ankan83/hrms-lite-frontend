@@ -12,9 +12,6 @@ const Attendance = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // ==============================
-  // Fetch Employees
-  // ==============================
   const fetchEmployees = async () => {
     try {
       const res = await API.get("/employees");
@@ -24,9 +21,6 @@ const Attendance = () => {
     }
   };
 
-  // ==============================
-  // Fetch Attendance
-  // ==============================
   const fetchAttendance = async (id) => {
     if (!id) {
       setRecords([]);
@@ -48,9 +42,6 @@ const Attendance = () => {
     fetchEmployees();
   }, []);
 
-  // ==============================
-  // Handle Submit
-  // ==============================
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -69,10 +60,8 @@ const Attendance = () => {
       setSuccess("Attendance marked successfully");
       setError("");
 
-      // Refresh attendance list
       fetchAttendance(selectedEmployee);
 
-      // Clear only date (better UX)
       setDate("");
 
       setTimeout(() => {
@@ -82,7 +71,6 @@ const Attendance = () => {
       setError(err.response?.data?.message || "Error marking attendance");
       setSuccess("");
 
-      // 🔥 Refresh list so user sees existing record
       fetchAttendance(selectedEmployee);
     }
   };
@@ -91,9 +79,6 @@ const Attendance = () => {
     <div>
       <h2 className="page-title">Attendance</h2>
 
-      {/* ============================== */}
-      {/* Attendance Form */}
-      {/* ============================== */}
       <form onSubmit={handleSubmit} className="form-grid">
         <select
           value={selectedEmployee}
@@ -129,10 +114,6 @@ const Attendance = () => {
         </button>
       </form>
 
-      {/* ============================== */}
-      {/* UI States */}
-      {/* ============================== */}
-
       {loading && <Loader />}
 
       {error && <p className="error-text">{error}</p>}
@@ -142,9 +123,6 @@ const Attendance = () => {
         <p>No attendance records found.</p>
       )}
 
-      {/* ============================== */}
-      {/* Attendance Records */}
-      {/* ============================== */}
       <div className="card-grid">
         {records.map((rec) => (
           <div key={rec._id} className="card">
